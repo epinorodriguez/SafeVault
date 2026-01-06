@@ -1,0 +1,110 @@
+@page
+@model SafeVault.Pages.SecureUserManagementModel
+@{
+    ViewData["Title"] = "Secure User Management";
+}
+
+<h1>🛡️ Secure User Management</h1>
+<p class="lead">Demonstrates SQL injection prevention with parameterized queries</p>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card mb-3">
+            <div class="card-header bg-primary text-white">
+                <h5>Create New User</h5>
+            </div>
+            <div class="card-body">
+                <form method="post" asp-page-handler="CreateUser">
+                    <div class="mb-3">
+                        <label asp-for="NewUser.Username" class="form-label">Username:</label>
+                        <input asp-for="NewUser.Username" class="form-control" />
+                        <span asp-validation-for="NewUser.Username" class="text-danger"></span>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label asp-for="NewUser.Email" class="form-label">Email:</label>
+                        <input asp-for="NewUser.Email" class="form-control" type="email" />
+                        <span asp-validation-for="NewUser.Email" class="text-danger"></span>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Create User</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5>Search Users</h5>
+            </div>
+            <div class="card-body">
+                <form method="post" asp-page-handler="Search">
+                    <div class="mb-3">
+                        <label asp-for="SearchTerm" class="form-label">Search by Username:</label>
+                        <input asp-for="SearchTerm" class="form-control" placeholder="Enter username..." />
+                    </div>
+                    <button type="submit" class="btn btn-info">Search</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        @if (!string.IsNullOrEmpty(Model.Message))
+        {
+            var alertClass = Model.IsError ? "alert-danger" : "alert-success";
+            <div class="alert @alertClass">
+                @Html.Raw(Model.Message)
+            </div>
+        }
+
+        @if (Model.SearchResults != null && Model.SearchResults.Any())
+        {
+            <div class="card">
+                <div class="card-header">
+                    <h5>Search Results</h5>
+                </div>
+                <div class="card-body">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Username</th>
+                                <th>Email</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var user in Model.SearchResults)
+                            {
+                                <tr>
+                                    <td>@user.UserID</td>
+                                    <td>@Html.Encode(user.Username)</td>
+                                    <td>@Html.Encode(user.Email)</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        }
+
+        <div class="card mt-3">
+            <div class="card-header bg-warning">
+                <h5>⚠️ Try These Attack Scenarios</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>SQL Injection Examples:</strong></p>
+                <ul>
+                    <li><code>admin' OR '1'='1</code> - Authentication bypass</li>
+                    <li><code>admin'; DROP TABLE Users--</code> - Table deletion</li>
+                    <li><code>admin' UNION SELECT * FROM Users--</code> - Data extraction</li>
+                    <li><code>'; DELETE FROM Users WHERE '1'='1</code> - Mass deletion</li>
+                </ul>
+                <p class="text-muted">All these attacks are automatically detected and blocked!</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

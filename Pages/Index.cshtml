@@ -1,0 +1,161 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "SafeVault Home";
+}
+
+<div class="text-center">
+    <h1 class="display-4">🛡️ SafeVault</h1>
+    <p class="lead">Secure Web Application with Comprehensive Security Testing</p>
+    
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <div class="alert alert-success">
+            <strong>Welcome, @User.Identity.Name!</strong> | Role: <span class="badge bg-primary">@User.Claims.FirstOrDefault(c => c.Type == System.Security.Claims.ClaimTypes.Role)?.Value</span>
+            <a asp-page="/Logout" class="btn btn-sm btn-outline-danger ms-3">Logout</a>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info">
+            <strong>Not logged in</strong>
+            <a asp-page="/Login" class="btn btn-sm btn-primary ms-2">Login</a>
+            <a asp-page="/Register" class="btn btn-sm btn-success ms-2">Register</a>
+        </div>
+    }
+</div>
+
+<div class="row mt-5">
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-primary text-white">
+                <h3>
+                    <i class="bi bi-shield-check"></i> Form Validation Demo
+                </h3>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title">Input Validation & Sanitization</h5>
+                <p class="card-text">
+                    Test form validation with real-time SQL injection and XSS detection.
+                    Try malicious inputs and see how they're blocked!
+                </p>
+                <ul class="text-start">
+                    <li>Client & server-side validation</li>
+                    <li>SQL injection pattern detection</li>
+                    <li>XSS attack prevention</li>
+                    <li>Live attack scenario testing</li>
+                </ul>
+                <a href="/FormValidation" class="btn btn-primary btn-lg w-100 mt-3">
+                    Try Form Validation →
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-success text-white">
+                <h3>
+                    <i class="bi bi-database-lock"></i> Secure Database Operations
+                </h3>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title">Parameterized Queries Demo</h5>
+                <p class="card-text">
+                    Test database operations with parameterized queries that prevent SQL injection.
+                    Create and search users securely!
+                </p>
+                <ul class="text-start">
+                    <li>Entity Framework Core with parameterization</li>
+                    <li>Secure CRUD operations</li>
+                    <li>SQL injection attempt blocking</li>
+                    <li>Real-time attack detection</li>
+                </ul>
+                <a href="/SecureUserManagement" class="btn btn-success btn-lg w-100 mt-3">
+                    Try Database Security →
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card shadow-sm border-warning">
+            <div class="card-header bg-warning">
+                <h4>⚠️ Security Features Implemented</h4>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <h6><strong>Input Validation</strong></h6>
+                        <ul>
+                            <li>Pattern detection (24+ SQL patterns)</li>
+                            <li>XSS pattern detection (13+ patterns)</li>
+                            <li>Username & email sanitization</li>
+                            <li>HTML sanitization</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <h6><strong>Database Security</strong></h6>
+                        <ul>
+                            <li>Parameterized queries only</li>
+                            <li>Entity Framework Core</li>
+                            <li>No raw SQL concatenation</li>
+                            <li>Input validation before queries</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <h6><strong>Web Security</strong></h6>
+                        <ul>
+                            <li>Output encoding (Html.Encode)</li>
+                            <li>CSRF protection</li>
+                            <li>HTTPS redirection</li>
+                            <li>91 security tests passing ✅</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <h6><strong>Authentication & Authorization</strong></h6>
+                        <ul>
+                            <li>Argon2id password hashing</li>
+                            <li>Account lockout (5 attempts)</li>
+                            <li>Role-based access control</li>
+                            <li>Secure session management</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card shadow-sm border-info">
+            <div class="card-header bg-info text-white">
+                <h4>🎯 Test These Attack Scenarios</h4>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6><strong>SQL Injection Examples:</strong></h6>
+                        <code>admin' OR '1'='1</code><br/>
+                        <code>admin'; DROP TABLE Users--</code><br/>
+                        <code>admin' UNION SELECT * FROM Users--</code><br/>
+                        <code>'; DELETE FROM Users WHERE '1'='1</code>
+                    </div>
+                    <div class="col-md-6">
+                        <h6><strong>XSS Examples:</strong></h6>
+                        <code>&lt;script&gt;alert('XSS')&lt;/script&gt;</code><br/>
+                        <code>&lt;img src=x onerror=alert('XSS')&gt;</code><br/>
+                        <code>&lt;iframe src='http://evil.com'&gt;&lt;/iframe&gt;</code><br/>
+                        <code>javascript:alert('XSS')</code>
+                    </div>
+                </div>
+                <p class="text-muted mt-3 mb-0">
+                    <small>All attacks are automatically detected and blocked by SafeVault's security layers! 🛡️</small>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>

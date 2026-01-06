@@ -1,0 +1,74 @@
+@page "/form"
+@model SafeVault.Pages.FormValidationModel
+@{
+    ViewData["Title"] = "Form Validation Test";
+}
+
+<h1>Form Validation Security Test</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <form method="post">
+            <div class="mb-3">
+                <label asp-for="Input.Username" class="form-label">Username:</label>
+                <input asp-for="Input.Username" class="form-control" />
+                <span asp-validation-for="Input.Username" class="text-danger"></span>
+            </div>
+            
+            <div class="mb-3">
+                <label asp-for="Input.Email" class="form-label">Email:</label>
+                <input asp-for="Input.Email" class="form-control" type="email" />
+                <span asp-validation-for="Input.Email" class="text-danger"></span>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Submit</button>
+        </form>
+    </div>
+    
+    <div class="col-md-6">
+        <h3>Validation Rules:</h3>
+        <ul>
+            <li>Username: Required, 3-20 characters, alphanumeric only</li>
+            <li>Email: Required, valid email format</li>
+            <li>SQL Injection protection enabled</li>
+            <li>XSS protection enabled</li>
+        </ul>
+        
+        @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+        {
+            <div class="alert alert-warning mt-3">
+                @Model.ErrorMessage
+            </div>
+        }
+        
+        @if (Model.SubmissionSuccess)
+        {
+            <div class="alert alert-success mt-3">
+                <h4>✅ Form Submitted Successfully!</h4>
+                <p><strong>Username:</strong> @Html.Encode(Model.Input?.Username)</p>
+                <p><strong>Email:</strong> @Html.Encode(Model.Input?.Email)</p>
+                <small class="text-muted">All inputs are sanitized and encoded for security</small>
+            </div>
+        }
+        
+        <div class="card mt-3">
+            <div class="card-header">
+                <h5>🛡️ Test Attack Scenarios</h5>
+            </div>
+            <div class="card-body">
+                <h6>SQL Injection Attempts:</h6>
+                <code>admin' OR '1'='1</code><br/>
+                <code>admin'; DROP TABLE Users--</code><br/>
+                <code>admin' UNION SELECT * FROM Users--</code>
+                
+                <h6 class="mt-3">XSS Attempts:</h6>
+                <code>&lt;script&gt;alert('XSS')&lt;/script&gt;</code><br/>
+                <code>&lt;img src=x onerror=alert('XSS')&gt;</code>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

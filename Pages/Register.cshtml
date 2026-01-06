@@ -1,0 +1,88 @@
+@page
+@model SafeVault.Pages.RegisterModel
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header bg-success text-white">
+                <h3 class="mb-0">📝 Register New Account</h3>
+            </div>
+            <div class="card-body">
+                @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+                {
+                    <div class="alert alert-danger">
+                        @Model.ErrorMessage
+                    </div>
+                }
+
+                @if (Model.SuccessMessage != null)
+                {
+                    <div class="alert alert-success">
+                        @Model.SuccessMessage
+                        <a asp-page="/Login" class="alert-link">Click here to login</a>
+                    </div>
+                }
+                else
+                {
+                    <form method="post">
+                        <div class="mb-3">
+                            <label asp-for="Input.Username" class="form-label">Username:</label>
+                            <input asp-for="Input.Username" class="form-control" placeholder="Choose username" />
+                            <span asp-validation-for="Input.Username" class="text-danger"></span>
+                            <small class="text-muted">3-20 characters, alphanumeric only</small>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Input.Email" class="form-label">Email:</label>
+                            <input asp-for="Input.Email" type="email" class="form-control" placeholder="Enter email" />
+                            <span asp-validation-for="Input.Email" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Input.Password" class="form-label">Password:</label>
+                            <input asp-for="Input.Password" type="password" class="form-control" placeholder="Choose password" />
+                            <span asp-validation-for="Input.Password" class="text-danger"></span>
+                            <small class="text-muted">Min 8 characters, must include uppercase, lowercase, and number</small>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Input.ConfirmPassword" class="form-label">Confirm Password:</label>
+                            <input asp-for="Input.ConfirmPassword" type="password" class="form-control" placeholder="Re-enter password" />
+                            <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
+                        </div>
+
+                        <button type="submit" class="btn btn-success w-100">Register</button>
+                    </form>
+                }
+
+                <hr />
+
+                <div class="text-center">
+                    <p>Already have an account? <a asp-page="/Login">Login here</a></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mt-3 border-info">
+            <div class="card-header bg-info text-white">
+                <h5>🛡️ Password Requirements</h5>
+            </div>
+            <div class="card-body">
+                <ul>
+                    <li>Minimum 8 characters</li>
+                    <li>At least one uppercase letter (A-Z)</li>
+                    <li>At least one lowercase letter (a-z)</li>
+                    <li>At least one number (0-9)</li>
+                    <li>Passwords are hashed using Argon2id</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

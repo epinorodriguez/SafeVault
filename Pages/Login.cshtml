@@ -1,0 +1,87 @@
+@page
+@model SafeVault.Pages.LoginModel
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h3 class="mb-0">🔐 Login to SafeVault</h3>
+            </div>
+            <div class="card-body">
+                @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+                {
+                    <div class="alert alert-danger">
+                        @Model.ErrorMessage
+                    </div>
+                }
+
+                @if (Model.IsLocked && Model.LockedUntil.HasValue)
+                {
+                    <div class="alert alert-warning">
+                        <strong>Account Locked!</strong><br/>
+                        Your account is locked until: @Model.LockedUntil.Value.ToLocalTime().ToString("f")
+                    </div>
+                }
+
+                <form method="post">
+                    <div class="mb-3">
+                        <label asp-for="Username" class="form-label">Username:</label>
+                        <input asp-for="Username" class="form-control" placeholder="Enter username" autofocus />
+                        <span asp-validation-for="Username" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Password" class="form-label">Password:</label>
+                        <input asp-for="Password" type="password" class="form-control" placeholder="Enter password" />
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3 form-check">
+                        <input asp-for="RememberMe" class="form-check-input" />
+                        <label asp-for="RememberMe" class="form-check-label">Remember me</label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Login</button>
+                </form>
+
+                <hr />
+
+                <div class="text-center">
+                    <p>Don't have an account? <a asp-page="/Register">Register here</a></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mt-3 border-info">
+            <div class="card-header bg-info text-white">
+                <h5>🧪 Test Credentials</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Admin Account:</strong></p>
+                <ul>
+                    <li>Username: <code>admin</code></li>
+                    <li>Password: <code>Admin123!</code></li>
+                    <li>Role: Administrator (Full Access)</li>
+                </ul>
+
+                <p><strong>Regular User Account:</strong></p>
+                <ul>
+                    <li>Username: <code>testuser</code></li>
+                    <li>Password: <code>User123!</code></li>
+                    <li>Role: User (Limited Access)</li>
+                </ul>
+
+                <p class="text-muted mb-0">
+                    <small>Try 5+ failed login attempts to test account lockout!</small>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

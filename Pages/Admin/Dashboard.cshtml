@@ -1,0 +1,188 @@
+@page
+@using SafeVault.Authorization
+@using Microsoft.AspNetCore.Authorization
+@attribute [Authorize(Policy = Policies.RequireAdminRole)]
+@model SafeVault.Pages.Admin.DashboardModel
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="container-fluid">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="display-4">🔧 Admin Dashboard</h1>
+            <p class="lead">Welcome, <strong>@User.Identity?.Name</strong> | Role: <span class="badge bg-danger">@User.Claims.FirstOrDefault(c => c.Type == System.Security.Claims.ClaimTypes.Role)?.Value</span></p>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card text-white bg-primary mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Total Users</h5>
+                    <h2>@Model.TotalUsers</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-success mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Active Users</h5>
+                    <h2>@Model.ActiveUsers</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-warning mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Locked Accounts</h5>
+                    <h2>@Model.LockedUsers</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-info mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Admins</h5>
+                    <h2>@Model.AdminUsers</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow">
+                <div class="card-header bg-dark text-white">
+                    <h4 class="mb-0">👥 User Management</h4>
+                </div>
+                <div class="card-body">
+                    @if (Model.Users != null && Model.Users.Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Username</th>
+                                        <th>Email</th>
+                                        <th>Role</th>
+                                        <th>Status</th>
+                                        <th>Failed Attempts</th>
+                                        <th>Last Login</th>
+                                        <th>Created</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var user in Model.Users)
+                                    {
+                                        <tr>
+                                            <td>@user.UserID</td>
+                                            <td><strong>@user.Username</strong></td>
+                                            <td>@user.Email</td>
+                                            <td>
+                                                @if (user.Role == "Admin")
+                                                {
+                                                    <span class="badge bg-danger">@user.Role</span>
+                                                }
+                                                else if (user.Role == "Moderator")
+                                                {
+                                                    <span class="badge bg-warning">@user.Role</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-secondary">@user.Role</span>
+                                                }
+                                            </td>
+                                            <td>
+                                                @if (user.LockedUntil.HasValue && user.LockedUntil.Value > DateTime.UtcNow)
+                                                {
+                                                    <span class="badge bg-danger">🔒 Locked</span>
+                                                }
+                                                else if (user.IsActive)
+                                                {
+                                                    <span class="badge bg-success">✓ Active</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-secondary">Inactive</span>
+                                                }
+                                            </td>
+                                            <td>
+                                                @if (user.FailedLoginAttempts > 0)
+                                                {
+                                                    <span class="badge bg-warning">@user.FailedLoginAttempts</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="text-muted">0</span>
+                                                }
+                                            </td>
+                                            <td>
+                                                @if (user.LastLogin.HasValue)
+                                                {
+                                                    @user.LastLogin.Value.ToLocalTime().ToString("g")
+                                                }
+                                                else
+                                                {
+                                                    <span class="text-muted">Never</span>
+                                                }
+                                            </td>
+                                            <td>@user.CreatedAt.ToLocalTime().ToString("d")</td>
+                                            <td>
+                                                @if (user.LockedUntil.HasValue && user.LockedUntil.Value > DateTime.UtcNow)
+                                                {
+                                                    <form method="post" asp-page-handler="Unlock" class="d-inline">
+                                                        <input type="hidden" name="userId" value="@user.UserID" />
+                                                        <button type="submit" class="btn btn-sm btn-warning">🔓 Unlock</button>
+                                                    </form>
+                                                }
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <p class="text-muted">No users found.</p>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card border-info">
+                <div class="card-header bg-info text-white">
+                    <h5>🛡️ Security Features</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6>Authentication:</h6>
+                            <ul>
+                                <li>✅ Argon2id password hashing</li>
+                                <li>✅ Account lockout after 5 failed attempts</li>
+                                <li>✅ 15-minute lockout duration</li>
+                                <li>✅ Password complexity requirements</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Authorization:</h6>
+                            <ul>
+                                <li>✅ Role-based access control (RBAC)</li>
+                                <li>✅ Admin, Moderator, User roles</li>
+                                <li>✅ Policy-based authorization</li>
+                                <li>✅ Protected routes and resources</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
