@@ -53,7 +53,7 @@
         {
             var alertClass = Model.IsError ? "alert-danger" : "alert-success";
             <div class="alert @alertClass">
-                @Html.Raw(Model.Message)
+                @Model.Message
             </div>
         }
 

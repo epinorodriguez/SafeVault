@@ -59,7 +59,7 @@ namespace SafeVault.Pages
             }
             catch (ArgumentException ex)
             {
-                Message = $"🛡️ <strong>Attack Detected!</strong> {ex.Message}";
+                Message = $"🛡️ Attack Detected! {ex.Message}";
                 IsError = true;
             }
             catch (InvalidOperationException ex)
@@ -102,7 +102,7 @@ namespace SafeVault.Pages
             }
             catch (ArgumentException ex)
             {
-                Message = $"🛡️ <strong>SQL Injection Attempt Blocked!</strong><br/>Pattern detected: {ex.Message}";
+                Message = $"🛡️ SQL Injection Attempt Blocked! Pattern detected: {ex.Message}";
                 IsError = true;
             }
             catch (Exception ex)

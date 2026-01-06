@@ -298,3 +298,4 @@ C:\Users\Eduardo\Desktop\SafeVault\SafeVault\obj\Debug\net10.0\SafeVault.csproj.
 C:\Users\Eduardo\Desktop\SafeVault\SafeVault\obj\Debug\net10.0\SafeVault.csproj.Up2Date
 C:\Users\Eduardo\Desktop\SafeVault\SafeVault\bin\Debug\net10.0\Konscious.Security.Cryptography.Argon2.dll
 C:\Users\Eduardo\Desktop\SafeVault\SafeVault\bin\Debug\net10.0\Konscious.Security.Cryptography.Blake2.dll
+C:\Users\Eduardo\Desktop\SafeVault\SafeVault\obj\Debug\net10.0\SafeVault.sourcelink.json

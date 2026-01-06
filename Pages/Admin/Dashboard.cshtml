@@ -79,8 +79,8 @@
                                     {
                                         <tr>
                                             <td>@user.UserID</td>
-                                            <td><strong>@user.Username</strong></td>
-                                            <td>@user.Email</td>
+                                            <td><strong>@Html.Encode(user.Username)</strong></td>
+                                            <td>@Html.Encode(user.Email)</td>
                                             <td>
                                                 @if (user.Role == "Admin")
                                                 {
